@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Love Galaxy</title>
+
+<style>
+
+body{
+margin:0;
+overflow:hidden;
+background:black;
+font-family:Arial;
+}
+
+canvas{
+position:absolute;
+top:0;
+left:0;
+}
+
+#count{
+position:absolute;
+top:40%;
+width:100%;
+text-align:center;
+font-size:80px;
+color:#ff4d6d;
+text-shadow:0 0 20px #ff4d6d;
+z-index:5;
+}
+
+#message{
+position:absolute;
+top:35%;
+width:100%;
+text-align:center;
+font-size:40px;
+color:#ff4d6d;
+opacity:0;
+text-shadow:0 0 20px #ff4d6d;
+z-index:5;
+}
+
+#final{
+position:absolute;
+top:40%;
+width:100%;
+text-align:center;
+font-size:45px;
+opacity:0;
+color:#ff6b9a;
+
+text-shadow:
+0 0 10px #ff6b9a,
+0 0 30px #ff6b9a,
+0 0 60px #ff6b9a;
+
+z-index:5;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="count">5</div>
+<div id="message">I LOVE YOU BEAUTIFUL ❤️</div>
+<div id="final">We will get married one day</div>
+
+<canvas id="c"></canvas>
+
+<script>
+
+const canvas=document.getElementById("c")
+const ctx=canvas.getContext("2d")
+
+function resize(){
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+}
+
+resize()
+
+window.addEventListener("resize",resize)
+
+/* GALAXIA */
+
+let stars=[]
+
+for(let i=0;i<300;i++){
+
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()2
+})
+
+}
+
+function drawStars(){
+
+ctx.fillStyle="white"
+
+stars.forEach(s=>{
+ctx.fillRect(s.x,s.y,s.size,s.size)
+})
+
+}
+
+/ CHUVA DE CORAÇÕES */
+
+let hearts=[]
+
+function spawnHeart(){
+
+hearts.push({
+x:Math.random()*canvas.width,
+y:-20,
+size:15+Math.random()*15,
+speed:1+Math.random()2
+})
+
+}
+
+function drawHearts(){
+
+hearts.forEach(h=>{
+ctx.font=h.size+"px Arial"
+ctx.fillText("💖",h.x,h.y)
+h.y+=h.speed
+})
+
+}
+
+/ CONTAGEM /
+
+let count=5
+
+let timer=setInterval(()=>{
+
+count--
+
+document.getElementById("count").innerText=count
+
+if(count===0){
+
+clearInterval(timer)
+
+document.getElementById("count").style.opacity=0
+
+startRocket()
+
+}
+
+},1000)
+
+/ FOGUETE */
+
+let rocket=null
+let particles=[]
+
+function startRocket(){
+
+rocket={x:canvas.width/2,y:canvas.height}
+
+setTimeout(explode,2000)
+
+}
+
+function explode(){
+
+if(!rocket) return
+
+for(let i=0;i<500;i++){
+
+particles.push({
+x:rocket.x,
+y:rocket.y,
+vx:(Math.random()-0.5)*6,
+vy:(Math.random()-0.5)6
+})
+
+}
+
+setTimeout(showText,1500)
+
+}
+
+/ TEXTO /
+
+function showText(){
+
+document.getElementById("message").style.opacity=1
+
+setTimeout(()=>{
+
+document.getElementById("message").style.opacity=0
+startKisses()
+
+},5000)
+
+}
+
+/ BEIJOS */
+
+let kisses=[]
+
+function startKisses(){
+
+for(let i=0;i<100;i++){
+
+kisses.push({
+x:Math.random()*canvas.width,
+y:-20,
+speed:2+Math.random()2
+})
+
+}
+
+setTimeout(showFinal,4000)
+
+}
+
+function drawKisses(){
+
+kisses.forEach(k=>{
+ctx.font="30px Arial"
+ctx.fillText("💋",k.x,k.y)
+k.y+=k.speed
+})
+
+}
+
+/ TEXTO FINAL /
+
+function showFinal(){
+
+document.getElementById("final").style.opacity=1
+
+}
+
+/ LOOP /
+
+function loop(){
+
+ctx.fillStyle="rgba(0,0,0,0.3)"
+ctx.fillRect(0,0,canvas.width,canvas.height)
+
+drawStars()
+
+if(Math.random()<0.2) spawnHeart()
+
+drawHearts()
+
+if(rocket){
+
+ctx.fillStyle="white"
+ctx.beginPath()
+ctx.arc(rocket.x,rocket.y,3,0,Math.PI2)
+ctx.fill()
+
+rocket.y-=4
+
+}
+
+particles.forEach(p=>{
+p.x+=p.vx
+p.y+=p.vy
+
+ctx.fillStyle="#ff4d6d"
+ctx.fillRect(p.x,p.y,2,2)
+})
+
+drawKisses()
+
+requestAnimationFrame(loop)
+
+}
+
+loop()
+
+</script>
+
+</body>
+</html>
